@@ -1,85 +1,85 @@
-# <YYYY-MM-DD> 项目开发记录
+# <YYYY-MM-DD> Project Development Log
 
-## 记录信息
+## Record Information
 
-- 记录时间：<HH:MM，带时区>
-- 当前指导书：<文件名和版本>
-- 当前阶段：<待填写>
+- Record time: <HH:MM, with time zone>
+- Current guide: <filename and version>
+- Current phase: <to be filled>
 
-## 本次完成
+## Completed in This Update
 
-- <待填写>
+- <to be filled>
 
-## 文件变化
+## File Changes
 
-### 新增
+### Added
 
-- <无或待填写>
+- <none or to be filled>
 
-### 修改
+### Modified
 
-- <无或待填写>
+- <none or to be filled>
 
-### 删除
+### Deleted
 
-- <无或待填写>
+- <none or to be filled>
 
-## 重要决定
+## Important Decisions
 
-- <无或待填写>
+- <none or to be filled>
 
-## 指导书变化
+## Guide Changes
 
-- 当前有效版本：<待填写>
-- 替代版本：<无或待填写>
-- 本次变化：<无或待填写>
-- 对项目的影响：<无或待填写>
-- 迁移状态：<无或待填写>
+- Current effective version: <to be filled>
+- Superseded version: <none or to be filled>
+- Changes in this update: <none or to be filled>
+- Project impact: <none or to be filled>
+- Migration status: <none or to be filled>
 
-## 测试结果
+## Test Results
 
-- 测试命令：<未执行或待填写>
-- 收集数量：<待填写>
-- 通过数量：<待填写>
-- 失败数量：<待填写>
-- 结论：<待填写>
+- Test command: <not run or to be filled>
+- Tests collected: <to be filled>
+- Tests passed: <to be filled>
+- Tests failed: <to be filled>
+- Conclusion: <to be filled>
 
-## 进度变化
+## Progress Changes
 
-- 变化前阶段：<待填写>
-- 变化前步骤：<待填写>
-- 本次完成步骤：<待填写>
-- 变化后阶段：<待填写>
-- 变化后当前步骤：<待填写>
+- Previous phase: <to be filled>
+- Previous step: <to be filled>
+- Step completed in this update: <to be filled>
+- New phase: <to be filled>
+- New current step: <to be filled>
 
-### 变化后剩余内容
+### Remaining Work After This Update
 
-1. <待填写>
-2. <待填写>
+1. <to be filled>
+2. <to be filled>
 
-### 对齐检查
+### Alignment Check
 
-- 已完成内容已同步：<是/否>
-- 当前步骤已同步：<是/否>
-- 剩余内容已同步：<是/否>
-- 下一步已同步：<是/否>
-- 阶段状态已同步：<是/否>
-- 测试状态已同步：<是/否>
-- 最终结论：<已对齐/进度不一致>
+- Completed work synchronized: <yes/no>
+- Current step synchronized: <yes/no>
+- Remaining work synchronized: <yes/no>
+- Next step synchronized: <yes/no>
+- Phase status synchronized: <yes/no>
+- Test status synchronized: <yes/no>
+- Final conclusion: <aligned/progress mismatch>
 
-## 已展示但尚未生成
+## Shown but Not Created
 
-- <无或待填写>
+- <none or to be filled>
 
-## 遇到的问题
+## Problems Encountered
 
-- <无或待填写>
+- <none or to be filled>
 
-## 下一步
+## Next Step
 
-- <待填写>
+- <to be filled>
 
-## 交接记录状态
+## Handoff Record Status
 
-- 是否同步更新`current_handoff.md`：<是/否>
-- 如果没有更新，原因：<无或待填写>
+- Was `current_handoff.md` synchronized? <yes/no>
+- If not, why? <none or to be filled>

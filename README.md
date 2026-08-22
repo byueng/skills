@@ -1,65 +1,66 @@
 # Codex Skills
 
-一组面向 Codex 的个人 Skills，用于把可复用的协作规则固化为可显式调用的工作流。
+A personal collection of Codex Skills that turn reusable collaboration rules into explicitly invoked workflows.
 
-## 安装
+## Installation
 
-将所需 Skill 文件夹复制到 Codex 的 Skills 目录：
+Copy the required Skill folder into the Codex Skills directory:
 
 ```text
 ~/.codex/skills/
 ```
 
-随后在对话中使用 `$skill-name` 显式调用。
+Then invoke it explicitly in a conversation with `$skill-name`.
 
-## 包含的 Skills
+## Included Skills
 
 ### `just-do-it`
 
-将新项目或功能需求整理为一份“最小交付蓝图”。
+Turns a new project or feature request into a minimum delivery blueprint.
 
-它只保留满足需求和验证完成所必需的内容，输出包括：
+It includes only what is necessary to satisfy the requirement and verify completion:
 
-- 需求边界与完成定义
-- 需求—方案—验收追踪表
-- 最小范围与明确排除项
-- 必要的技术路线
-- Mermaid 框架图与核心流程图
-- 最小实施顺序与验收检查
+- Requirement boundary and definition of complete
+- Requirement-to-solution-to-acceptance trace
+- Minimum scope and explicit exclusions
+- Required technical route
+- Mermaid system and core-flow diagrams
+- Minimum implementation sequence and acceptance checks
 
-此 Skill 不会直接创建项目文件或开始实现；除非用户明确要求。
+This Skill does not create project files or begin implementation unless the user explicitly asks.
 
-调用方式：
+Usage:
 
 ```text
-$just-do-it <你的需求>
+$just-do-it <your requirement>
 ```
 
 ### `record-project-handoff`
 
-为持续开发的项目维护每日开发日志和当前交接记录。
+Maintains daily development logs and a current handoff record for an ongoing project.
 
-它会以实际项目文件、权威指导书、真实测试结果和用户已确认决定为依据，明确区分：
+It relies on actual project files, the authoritative guide, real test results, and explicit user decisions. It clearly distinguishes:
 
-- 已验证完成
-- 用户已确认
-- 已展示但未生成
-- 计划中
-- 已废弃
-- 待确认
-- 测试未执行
+- Verified complete
+- User confirmed
+- Shown but not created
+- Planned
+- Deprecated
+- Pending confirmation
+- Tests not run
 
-写入任何记录前，Skill 会先展示完整拟写入内容，并等待单次明确授权。
+Before writing any record, the Skill shows the complete proposed content and waits for one explicit authorization.
 
-调用方式：
+Usage:
 
 ```text
-$record-project-handoff <记录或交接需求>
+$record-project-handoff <record or handoff request>
 ```
 
-## 设计原则
+## Design Principles
 
-- 默认显式调用，避免在不相关任务中自动介入。
-- 以真实文件和测试证据为准，不把对话中的计划当作已完成事实。
-- 文件写入前先展示完整内容，获得明确授权后再执行。
-- 保持范围最小，不因复用而引入无关流程。
+- Skills are explicitly invoked by default and do not intervene in unrelated work.
+- Actual files and test evidence take precedence over conversational plans.
+- Show complete proposed file content and obtain explicit authorization before writing.
+- Keep scope minimal; reuse must not introduce unrelated process or infrastructure.
+- Respond in the language of the user's latest substantive request.

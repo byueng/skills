@@ -9,6 +9,12 @@ Use this Skill at the beginning of a new project or feature request when the use
 
 The output is a document-style blueprint in the conversation. Do not create project files or begin implementation unless the user explicitly asks.
 
+## Response language
+
+Respond in the language of the user's latest substantive request.
+
+If the user mixes languages, follow the predominant language. Keep code, commands, file paths, product names, and other technical identifiers in their original form unless the user asks for translation.
+
 ## Core rule
 
 Treat the stated requirement as the boundary.

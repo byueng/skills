@@ -1,7 +1,7 @@
 interface:
-  display_name: "项目进度与交接记录"
-  short_description: "核对项目现状，维护每日开发日志和供新对话继续使用的交接记录"
-  default_prompt: "使用 $record-project-handoff 核对当前项目和指导书，并在写入前展示每日记录与交接记录的更新内容。"
+  display_name: "Project Progress and Handoff"
+  short_description: "Verify project state and maintain daily logs and handoffs"
+  default_prompt: "Use $record-project-handoff to verify the project and guide, then show proposed daily-log and handoff updates before writing."
 
 policy:
   allow_implicit_invocation: false

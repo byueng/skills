@@ -1,22 +1,30 @@
 ---
 name: record-project-handoff
-description: 核对当前项目、权威指导书、实施阶段、文件变化、测试结果、用户决定和待办事项，维护每日开发日志与可供新对话继续工作的当前交接记录。用于用户要求记录当前进度、更新项目日志、准备结束当天开发、生成下一次对话交接文件、记录重要决定，或者报告指导书版本升级时。
+description: Verify the current project, authoritative guide, implementation phase, file changes, test results, user decisions, and remaining work; then maintain daily development logs and a current handoff record. Use when the user requests progress recording, project-log updates, end-of-day preparation, a handoff for the next conversation, important-decision recording, or reporting an authoritative-guide upgrade.
 ---
 
-# 项目进度与交接记录
+# Project Progress and Handoff Records
 
-## 核心目标
+## Response language
 
-维护两类记录：
+Respond in the language of the user's latest substantive request.
 
-1. 每日日志：保存当天发生的开发活动和决定。
-2. 当前交接记录：保存项目当前有效状态，供新对话继续开发。
+If the user mixes languages, follow the predominant language. Keep code, commands, file paths, guide filenames, versions, class names, and other technical identifiers in their original form unless the user asks for translation.
 
-保证新对话在读取当前指导书和当前交接记录后，能够确认项目现状、理解用户约束，并从正确位置继续工作。
+When generating a user-facing daily log or handoff record, translate its headings and explanatory text into that response language. The English templates in `assets/` are structural source templates, not a requirement to produce English records.
 
-## 记录文件位置
+## Core goal
 
-默认在当前项目根目录下维护：
+Maintain two kinds of records:
+
+1. A daily log that preserves the day's development activity and decisions.
+2. A current handoff record that preserves the project's effective current state for the next conversation.
+
+A new conversation must be able to read the current authoritative guide and current handoff record, confirm the project state, understand the user's constraints, and continue from the correct point.
+
+## Record locations
+
+By default, maintain records under the current project root:
 
 ```text
 project_records/
@@ -25,321 +33,321 @@ project_records/
     └── YYYY-MM-DD.md
 ```
 
-如果用户指定其他位置，使用用户指定的位置。
+Use a user-specified location when one is provided.
 
-读取并使用：
+Read and use:
 
 - `assets/current-handoff-template.md`
 - `assets/daily-log-template.md`
 
-## 信息依据
+## Sources of truth
 
-分别处理以下信息：
+Treat the following sources separately:
 
-- 使用当前有效指导书判断项目要求。
-- 使用工作区实际文件判断已经实现的内容。
-- 使用真实测试输出判断测试状态。
-- 使用用户明确表达判断协作规则和已确认决定。
-- 使用旧记录了解历史，但不得把旧记录当作当前代码状态的唯一依据。
+- Use the current authoritative guide to determine project requirements.
+- Use actual workspace files to determine what has been implemented.
+- Use real test output to determine test status.
+- Use the user's explicit statements to determine collaboration rules and confirmed decisions.
+- Use prior records as history, but never as the sole evidence of current code state.
 
-如果指导书、实际文件、测试结果和旧记录不一致，明确指出不一致，不自行掩盖或猜测。
+If the guide, actual files, test results, and prior records disagree, state the disagreement explicitly. Do not hide it or guess a resolution.
 
-## 记录前检查
+## Checks before recording
 
-每次记录前执行以下检查：
+Before creating or updating a record:
 
-1. 确认项目根目录。
-2. 查找当前有效指导书。
-3. 读取指导书文件名和内部版本。
-4. 检查工作区的关键目录和文件。
-5. 从指导书提取当前阶段的完整要求。
-6. 确认当前实施阶段和当前步骤。
-7. 检查本次创建、修改或删除的文件。
-8. 读取最近一次真实测试结果。
-9. 检查只讨论但尚未生成的内容。
-10. 检查已经废弃或禁止恢复的旧逻辑。
-11. 检查上一份交接记录是否需要更新。
+1. Confirm the project root.
+2. Locate the current authoritative guide.
+3. Read its filename and internal version.
+4. Inspect the workspace's relevant directories and files.
+5. Extract the current phase's complete requirements from the guide.
+6. Confirm the current implementation phase and step.
+7. Inspect files created, changed, or deleted in the current work.
+8. Read the most recent real test result.
+9. Identify content discussed but not created.
+10. Identify deprecated logic or logic that must not be restored.
+11. Check whether the prior handoff record needs updating.
 
-不得仅凭对话记忆填写已经完成的内容。
+Do not mark work as complete solely from conversation memory.
 
-## 信息状态分类
+## Information-status categories
 
-把内容明确分为：
+Classify each item explicitly as one of:
 
-- 已验证完成：已经存在对应文件、代码或测试证据。
-- 用户已确认：用户已经明确作出决定。
-- 已展示未生成：已经向用户展示，但尚未获得生成授权。
-- 计划中：尚未展示或实现。
-- 已废弃：旧版本中存在，但当前禁止继续使用。
-- 待确认：存在冲突或缺少用户决定。
-- 测试未执行：代码可能已经变化，但尚无新的测试结果。
+- **Verified complete:** corresponding files, code, or test evidence exist.
+- **User confirmed:** the user explicitly made the decision.
+- **Shown but not created:** content was shown but has not received creation authorization.
+- **Planned:** not yet shown or implemented.
+- **Deprecated:** existed previously but must not continue to be used.
+- **Pending confirmation:** a conflict exists or a user decision is missing.
+- **Tests not run:** code may have changed, but no new test evidence exists.
 
-不得把“计划中”或“已展示未生成”写成“已经完成”。
+Never record “planned” or “shown but not created” as complete.
 
-## 写入授权
+## Write authorization
 
-记录内容也属于文件修改。
+Records are file modifications.
 
-写入前必须：
+Before writing, always:
 
-1. 向用户展示拟新增或更新的完整内容。
-2. 等待用户明确授权。
-3. 只执行本次展示的记录修改。
-4. 不把一次授权延伸到后续记录。
+1. Show the user the complete proposed new or updated content.
+2. Wait for explicit authorization.
+3. Perform only the record modifications shown in that proposal.
+4. Do not extend one authorization to later records.
 
-用户说“记录当前进度”时，先整理和展示记录内容，不直接写入文件。
+When the user says “record the current progress,” first organize and show the proposed record content; do not write immediately.
 
-## 每日日志规则
+## Daily-log rules
 
-每天使用一个文件：
+Use one file per day:
 
 ```text
 daily/YYYY-MM-DD.md
 ```
 
-如果当天文件不存在，使用每日记录模板创建。
+If the day's file does not exist, create it from the daily-log template.
 
-如果当天文件已经存在，在现有内容后追加新的时间段，不覆盖当天早期记录。
+If it already exists, append a new time section after its current content; do not overwrite earlier entries from that day.
 
-每日日志主要保存：
+Daily logs should capture:
 
-- 当天完成事项；
-- 文件变化；
-- 重要决定；
-- 指导书变化；
-- 测试结果；
-- 进度变化和剩余内容；
-- 遇到的问题；
-- 尚未生成的内容；
-- 下一步计划。
+- Work completed that day
+- File changes
+- Important decisions
+- Guide changes
+- Test results
+- Progress changes and remaining work
+- Problems encountered
+- Content shown but not created
+- The next planned step
 
-## 当前交接记录规则
+## Current-handoff rules
 
-`current_handoff.md` 是当前有效状态的完整快照。
+`current_handoff.md` is the complete snapshot of the effective current state.
 
-更新时重写已经失效的当前状态，但保留必要的版本迁移历史。
+When updating it, replace outdated current-state information while retaining necessary version-migration history.
 
-当前交接记录必须回答：
+The current handoff record must answer:
 
-1. 当前使用哪个指导书版本？
-2. 用户有哪些不可违反的协作规则？
-3. 当前项目结构是什么？
-4. 当前处于哪个实施阶段和步骤？
-5. 当前阶段的完整要求是什么？
-6. 当前阶段已经完成什么、正在处理什么、还剩什么？
-7. 哪些内容已经真实完成？
-8. 哪些内容已经废弃？
-9. 最近一次测试结果是什么？
-10. 哪些内容只是讨论或计划？
-11. 当前有哪些问题需要确认？
-12. 下一次对话应该从哪里开始？
-13. 下一次对话开始后必须先检查什么？
-14. 哪些操作仍需重新获得用户授权？
+1. Which guide version is currently authoritative?
+2. Which user collaboration rules must not be violated?
+3. What is the current project structure?
+4. Which implementation phase and step are current?
+5. What are the complete requirements of the current phase?
+6. What has been completed, what is being handled, and what remains?
+7. What has been verified as complete?
+8. What has been deprecated?
+9. What is the most recent test result?
+10. What is only discussion or planning?
+11. Which issues still require confirmation?
+12. Where should the next conversation begin?
+13. What read-only checks must the next conversation perform first?
+14. Which operations require fresh user authorization?
 
-保持交接记录精简，不复制完整代码、完整指导书或大段测试输出。
+Keep the handoff concise. Do not copy complete code, complete guides, or large test-output blocks.
 
-## 指导书版本更新规则
+## Guide-version update rules
 
-当用户说明指导书已经更新时：
+When the user says the guide has been updated:
 
-1. 确认新指导书的文件名。
-2. 读取新指导书的内部版本。
-3. 把新版本标记为当前有效版本。
-4. 把旧版本标记为已废弃或已替代。
-5. 保留版本迁移历史。
-6. 比较新旧版本的重要变化。
-7. 核对变化影响的阶段、模型、Tool、规则、Mock数据和测试。
-8. 区分需要修改、正在修改和已经完成修改。
-9. 记录迁移后的真实测试结果。
-10. 重新计算受影响阶段的已完成内容、当前步骤和剩余内容。
-11. 更新下一步准确起点。
+1. Confirm the new guide filename.
+2. Read its internal version.
+3. Mark the new version as authoritative.
+4. Mark the old version as deprecated or superseded.
+5. Preserve version-migration history.
+6. Compare the important differences between old and new versions.
+7. Check the affected phases, models, tools, rules, mock data, and tests.
+8. Separate required changes, work in progress, and completed changes.
+9. Record real test results after migration.
+10. Recalculate the affected phases' completed work, current step, and remaining work.
+11. Update the precise next starting point.
 
-不得因为新版本生效而删除版本历史。
+Do not delete version history merely because a new version takes effect.
 
-不得继续依据已经废弃的指导书恢复旧逻辑。
+Do not restore old logic based on a deprecated guide.
 
-如果旧指导书已删除但仍可从Git历史读取，可以使用Git历史进行只读比较。
+If an old guide has been deleted but remains available in Git history, it may be used for read-only comparison.
 
-## 进度与内容对齐规则
+## Progress and content alignment
 
-每次生成或更新记录时，必须核对阶段状态、当前步骤、已完成内容和剩余内容是否一致。
+For every generated or updated record, verify that phase status, current step, completed work, and remaining work agree.
 
-对当前阶段至少记录：
+For the current phase, record at least:
 
-- 阶段名称；
-- 阶段在当前指导书中的完整要求；
-- 已验证完成的内容；
-- 当前正在处理的内容；
-- 按顺序排列的剩余内容；
-- 阻塞当前步骤的问题；
-- 当前步骤完成后的后续内容；
-- 阶段完成条件；
-- 当前阶段状态。
+- Phase name
+- Complete phase requirements from the current guide
+- Verified completed work
+- Work currently being handled
+- Remaining work in execution order
+- Blockers for the current step
+- Work after the current step
+- Phase completion conditions
+- Current phase status
 
-按照以下过程计算进度：
+Determine progress as follows:
 
-1. 从当前有效指导书提取该阶段的完整要求。
-2. 检查项目实际文件和测试，确定已经完成的要求。
-3. 把已被新版指导书取消的内容标记为已废弃，不计入剩余内容。
-4. 把尚未实现的有效要求列入剩余内容。
-5. 把剩余内容中的第一项作为当前步骤或下一步。
-6. 如果第一项存在阻塞问题，记录阻塞原因，不得跳过该项。
-7. 只有剩余内容为空，并且必要测试通过后，才能把阶段标记为已完成并通过测试。
-8. 如果指导书版本发生变化，重新计算所有受影响阶段的完成内容和剩余内容。
+1. Extract the complete requirements for the phase from the current authoritative guide.
+2. Inspect actual project files and tests to determine which requirements are complete.
+3. Mark requirements cancelled by a newer guide as deprecated; do not count them as remaining work.
+4. List all unimplemented effective requirements as remaining work.
+5. Treat the first remaining item as the current step or next step.
+6. If it is blocked, record the blocker and do not skip it.
+7. Mark the phase complete only when no remaining work exists and required tests have passed.
+8. Recalculate completed and remaining work for every affected phase after a guide-version change.
 
-阶段状态必须满足：
+Use only these phase statuses:
 
-- 未开始：没有任何有效要求完成。
-- 进行中：已经完成部分要求，但剩余内容不为空。
-- 等待用户确认：当前第一项需要用户决定或生成授权。
-- 需要修正：已有实现与当前指导书不一致。
-- 已完成：所有有效要求已经实现，但尚未完成必要测试。
-- 已完成并通过测试：剩余内容为空，并且必要测试全部通过。
+- Not started
+- In progress
+- Awaiting user confirmation
+- Needs correction
+- Complete
+- Complete and tests passed
 
-不得出现：
+The status must satisfy the following rules:
 
-- 阶段被标记为已完成，但剩余内容不为空。
-- 下一步不属于当前阶段的剩余内容。
-- 跳过未完成内容直接进入下一阶段。
-- 把已经展示但尚未生成的内容列为已完成。
-- 指导书更新后仍沿用旧版阶段进度。
-- 当前步骤已经完成，但剩余内容和下一步没有同步更新。
+- **Not started:** no effective requirement has been completed.
+- **In progress:** some requirements are complete and remaining work exists.
+- **Awaiting user confirmation:** the first remaining item requires a user decision or creation authorization.
+- **Needs correction:** existing implementation conflicts with the current guide.
+- **Complete:** all effective requirements exist, but required tests have not yet passed.
+- **Complete and tests passed:** no remaining work exists and all required tests have passed.
 
-使用以下关系检查对齐：
+Never allow any of these states:
+
+- A phase marked complete while remaining work exists.
+- A next step that is not part of the current phase's remaining work.
+- Skipping unfinished work and entering the next phase.
+- Treating shown-but-not-created content as complete.
+- Continuing to use old phase progress after a guide update.
+- Failing to update remaining work and next step after the current step is complete.
+
+Check alignment using:
 
 ```text
-当前指导书阶段要求
+Current guide phase requirements
     =
-已验证完成内容
+Verified completed work
     +
-当前正在处理内容
+Work currently being handled
     +
-剩余内容
+Remaining work
     +
-已被新版取消的内容
+Work cancelled by a newer guide
 ```
 
-已被新版取消的内容必须单独记录，不能继续计算为阶段任务。
+Work cancelled by a newer guide must be recorded separately and must not remain part of the phase workload.
 
-如果记录、指导书和项目实际状态不一致，先标记为“进度不一致”，列出差异，不得生成误导性的交接结论。
+If records, the guide, and actual project state disagree, mark the result as **Progress mismatch**, list the differences, and do not produce a misleading handoff conclusion.
 
-## 阶段记录规则
+## Phase-record rules
 
-每个阶段记录以下状态之一：
+Record one of the defined phase statuses for every phase.
 
-- 未开始
-- 进行中
-- 等待用户确认
-- 需要修正
-- 已完成
-- 已完成并通过测试
+Only record **Complete and tests passed** when the required content truly exists and all necessary tests have been run successfully.
 
-只有相应内容真实存在并完成必要测试后，才能记录为“已完成并通过测试”。
+When a phase status changes, record:
 
-阶段状态发生变化时，明确记录：
+- Previous status
+- New status
+- Date of change
+- Completion evidence
+- Remaining work
+- Entry point for the next phase
 
-- 变化前状态；
-- 变化后状态；
-- 变化日期；
-- 完成证据；
-- 剩余内容；
-- 下一阶段入口。
+## Test-record rules
 
-## 测试记录规则
+Record only tests that were actually run.
 
-只记录真实执行过的测试。
+At minimum include:
 
-至少记录：
+- Test command
+- Test time
+- Number of tests collected
+- Number passed
+- Number failed
+- Whether an alternative command was required because of permissions or environment constraints
+- Whether code changed after the test
 
-- 测试命令；
-- 测试时间；
-- 收集的测试数量；
-- 通过数量；
-- 失败数量；
-- 是否因权限或环境问题改用其他命令；
-- 测试后是否又修改了代码。
+If code changes after a test, change the test status to **Must rerun**.
 
-如果测试后又修改了代码，把测试状态改为“需要重新执行”。
+## Next-step rules
 
-## 下一步引导规则
+The next step must come from the remaining work of the current phase. Do not invent it or skip an earlier effective requirement.
 
-“下一步”必须从当前阶段的剩余内容中产生，不得凭空指定，也不得跳过排在前面的有效要求。
+Record at least:
 
-至少记录：
+- Current phase
+- Complete requirements of the current phase
+- Work completed in the current phase
+- Step currently being handled
+- Remaining current-phase work in execution order
+- Blockers for the current step
+- Work after the current step
+- Phase completion conditions
+- Files to handle next
+- Classes, functions, or configuration to implement next
+- Whether the next content has been shown
+- Whether the user has authorized creation
+- The read-only check that must begin the next conversation
+- Operations that remain forbidden without authorization
 
-- 当前阶段；
-- 当前阶段的完整要求；
-- 当前阶段已完成内容；
-- 当前正在处理的步骤；
-- 当前阶段剩余内容，按执行顺序排列；
-- 当前步骤的阻塞问题；
-- 当前步骤完成后的后续内容；
-- 阶段完成条件；
-- 下一步准备处理的文件；
-- 下一步准备实现的类、函数或配置；
-- 下一步内容是否已经展示；
-- 用户是否已经授权生成；
-- 新对话第一步应该执行的只读检查；
-- 当前禁止直接执行的操作。
-
-下一步必须满足：
+The next step must satisfy:
 
 ```text
-下一步 = 当前阶段剩余内容中的第一项
+Next step = the first item in the current phase's remaining work
 ```
 
-如果当前步骤正在等待用户确认，则下一步应是“等待并取得用户确认”，不得提前执行后面的代码生成。
+If the current step awaits user confirmation, the next step is **wait for and obtain user confirmation**. Do not create later code before that confirmation.
 
-每完成一个步骤后，必须同步更新：
+After every completed step, update all of the following together:
 
-1. 已完成内容；
-2. 当前步骤；
-3. 剩余内容；
-4. 下一步；
-5. 阶段状态；
-6. 测试状态。
+1. Completed work
+2. Current step
+3. Remaining work
+4. Next step
+5. Phase status
+6. Test status
 
-这六项没有同步更新时，不得认为交接记录已经完成。
+Do not consider the handoff record complete until all six are synchronized.
 
-## 新对话启动规则
+## New-conversation startup rules
 
-在交接记录末尾生成一段可直接交给新对话的启动指令。
+At the end of the handoff record, generate a startup instruction that tells the next conversation to:
 
-启动指令必须要求新对话：
+1. Read the current authoritative guide.
+2. Read the current handoff record.
+3. Inspect actual project files.
+4. Check whether the guide, records, and code agree.
+5. Report the current state first.
+6. Avoid creating or modifying files without current authorization.
+7. Continue from the precise starting point stated in the handoff record.
 
-1. 阅读当前有效指导书。
-2. 阅读当前交接记录。
-3. 检查项目实际文件。
-4. 核对指导书、记录和实际代码是否一致。
-5. 先汇报当前状态。
-6. 未获得本次授权前，不生成或修改文件。
-7. 从交接记录指定的准确起点继续。
+## Content-compression rules
 
-## 内容压缩规则
+To control context size in a new conversation:
 
-为控制新对话的上下文空间：
+- Do not copy complete source code.
+- Do not copy the complete guide.
+- Do not expand `.venv`, caches, or build outputs.
+- Record only important file paths, interfaces, fields, rules, and test results.
+- Keep only the effective current state and necessary migration history in `current_handoff.md`.
+- Keep detailed history in daily logs.
+- By default, provide only the current guide and `current_handoff.md` to a new conversation.
 
-- 不复制完整源代码。
-- 不复制完整指导书。
-- 不展开`.venv`、缓存和构建产物。
-- 只记录关键文件路径、接口、字段、规则和测试结果。
-- 当前交接记录只保留当前有效状态和必要迁移历史。
-- 详细历史保存在每日日志中。
-- 新对话默认只发送当前指导书和`current_handoff.md`。
+## Completion check
 
-## 完成检查
+After writing a record, reread it and verify:
 
-写入记录后重新读取文件并确认：
+- The authoritative guide version is correct.
+- Phase statuses are correct.
+- Every current-phase requirement is classified.
+- Completed work, current step, and remaining work are aligned.
+- The next step is the first remaining item.
+- Completed and not-created content are not confused.
+- Test data comes from actual output.
+- A new-conversation startup instruction exists.
+- No deprecated rule has been restored.
+- No project code was modified without user authorization.
 
-- 当前指导书版本正确；
-- 阶段状态正确；
-- 当前阶段完整要求均已分类；
-- 已完成、当前步骤和剩余内容相互对齐；
-- 下一步是剩余内容中的第一项；
-- 已完成和未生成内容没有混淆；
-- 测试数据来自真实输出；
-- 新对话启动指令存在；
-- 没有恢复已废弃规则；
-- 没有未经用户授权修改项目代码。
-
-最后向用户报告更新了哪些记录文件。
+Finally, report which record files were updated.

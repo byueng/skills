@@ -1,196 +1,196 @@
-# 项目连续开发交接记录
+# Continuous Development Handoff Record
 
-## 1. 记录信息
+## 1. Record Information
 
-- 项目名称：<待填写>
-- 项目根目录：<待填写>
-- 最后更新时间：<YYYY-MM-DD HH:MM，带时区>
-- 记录依据：<实际文件、测试结果、用户决定>
+- Project name: <to be filled>
+- Project root: <to be filled>
+- Last updated: <YYYY-MM-DD HH:MM, with time zone>
+- Evidence used: <actual files, test results, user decisions>
 
-## 2. 用户固定协作规则
+## 2. Fixed User Collaboration Rules
 
-- <待填写>
+- <to be filled>
 
-## 3. 当前权威指导书
+## 3. Current Authoritative Guide
 
-- 当前状态：有效
-- 当前文件：<待填写>
-- 文件版本：<待填写>
-- 文档内部版本：<待填写>
-- 生效日期：<待填写>
-- 替代版本：<无或待填写>
-- 使用要求：后续设计、代码和测试只依据当前有效版本。
+- Current status: effective
+- Current file: <to be filled>
+- File version: <to be filled>
+- Internal document version: <to be filled>
+- Effective date: <to be filled>
+- Superseded version: <none or to be filled>
+- Usage requirement: all subsequent design, code, and tests must use only the current effective version.
 
-## 4. 指导书版本历史
+## 4. Guide Version History
 
-| 文件版本 | 内部版本 | 日期 | 状态 | 主要变化 |
+| File version | Internal version | Date | Status | Main changes |
 |---|---|---|---|---|
-| <待填写> | <待填写> | <待填写> | <当前有效/已废弃> | <待填写> |
+| <to be filled> | <to be filled> | <to be filled> | <effective/deprecated> | <to be filled> |
 
-## 5. 指导书迁移影响
+## 5. Guide Migration Impact
 
-### 已取消内容
+### Cancelled Work
 
-- <无或待填写>
+- <none or to be filled>
 
-### 继续保留
+### Retained Work
 
-- <待填写>
+- <to be filled>
 
-### 需要修改
+### Work Requiring Changes
 
-- <无或待填写>
+- <none or to be filled>
 
-### 已完成迁移
+### Completed Migration
 
-- <无或待填写>
+- <none or to be filled>
 
-## 6. 当前项目结构
+## 6. Current Project Structure
 
 ```text
-<只展示关键项目目录和文件>
+<show only important project directories and files>
 ```
 
-## 7. 当前开发阶段总览
+## 7. Current Development Phase Overview
 
-| 阶段 | 指导书要求数量 | 已完成 | 剩余 | 状态 | 完成证据 |
+| Phase | Guide requirements | Complete | Remaining | Status | Completion evidence |
 |---|---:|---:|---:|---|---|
-| 阶段A | <待填写> | <待填写> | <待填写> | <待填写> | <待填写> |
-| 阶段B | <待填写> | <待填写> | <待填写> | <待填写> | <待填写> |
-| 阶段C | <待填写> | <待填写> | <待填写> | <待填写> | <待填写> |
-| 阶段D | <待填写> | <待填写> | <待填写> | <待填写> | <待填写> |
+| Phase A | <to be filled> | <to be filled> | <to be filled> | <to be filled> | <to be filled> |
+| Phase B | <to be filled> | <to be filled> | <to be filled> | <to be filled> | <to be filled> |
+| Phase C | <to be filled> | <to be filled> | <to be filled> | <to be filled> | <to be filled> |
+| Phase D | <to be filled> | <to be filled> | <to be filled> | <to be filled> | <to be filled> |
 
-## 8. 当前阶段详细进度
+## 8. Detailed Current-Phase Progress
 
-- 当前阶段：<待填写>
-- 当前阶段依据：<指导书章节、表格或实施计划>
-- 当前阶段状态：<未开始/进行中/等待用户确认/需要修正/已完成/已完成并通过测试>
+- Current phase: <to be filled>
+- Current-phase basis: <guide chapter, table, or implementation plan>
+- Current-phase status: <Not started/In progress/Awaiting user confirmation/Needs correction/Complete/Complete and tests passed>
 
-### 当前阶段完整要求
+### Complete Current-Phase Requirements
 
-1. <待填写>
-2. <待填写>
+1. <to be filled>
+2. <to be filled>
 
-### 已验证完成
+### Verified Complete
 
-1. <无或待填写>
+1. <none or to be filled>
 
-### 当前正在处理
+### Currently Being Handled
 
-1. <待填写>
+1. <to be filled>
 
-### 剩余内容
+### Remaining Work
 
-1. <待填写>
-2. <待填写>
+1. <to be filled>
+2. <to be filled>
 
-### 当前阻塞
+### Current Blockers
 
-- <无或待填写>
+- <none or to be filled>
 
-### 阶段完成条件
+### Phase Completion Conditions
 
-- <待填写>
+- <to be filled>
 
-### 进度对齐结论
+### Progress Alignment Conclusion
 
-- 指导书要求是否全部归类：<是/否>
-- 已完成内容是否有文件或测试证据：<是/否>
-- 当前步骤是否属于剩余内容第一项：<是/否>
-- 阶段状态与剩余内容是否一致：<是/否>
-- 对齐结论：<已对齐/进度不一致>
+- Are all guide requirements classified? <yes/no>
+- Does completed work have file or test evidence? <yes/no>
+- Is the current step the first remaining item? <yes/no>
+- Is phase status consistent with remaining work? <yes/no>
+- Alignment conclusion: <aligned/progress mismatch>
 
-## 9. 已验证完成的内容
+## 9. Verified Completed Work
 
-### 项目环境
+### Project Environment
 
-- <待填写>
+- <to be filled>
 
-### 数据模型
+### Data Models
 
-- <待填写>
+- <to be filled>
 
-### Tool
+### Tools
 
-- <待填写>
+- <to be filled>
 
-### Mock数据
+### Mock Data
 
-- <待填写>
+- <to be filled>
 
-### 规则与Skill
+### Rules and Skills
 
-- <待填写>
+- <to be filled>
 
-## 10. 重要技术约定和用户决定
+## 10. Important Technical Conventions and User Decisions
 
-- <待填写>
+- <to be filled>
 
-## 11. 已废弃或禁止恢复的内容
+## 11. Deprecated or Forbidden-to-Restore Work
 
-- <无或待填写>
+- <none or to be filled>
 
-## 12. 最近一次测试状态
+## 12. Most Recent Test Status
 
-- 测试时间：<待填写>
-- 测试命令：<待填写>
-- 收集数量：<待填写>
-- 通过数量：<待填写>
-- 失败数量：<待填写>
-- 测试后是否修改代码：<是/否>
-- 当前测试结论：<待填写>
+- Test time: <to be filled>
+- Test command: <to be filled>
+- Tests collected: <to be filled>
+- Tests passed: <to be filled>
+- Tests failed: <to be filled>
+- Was code changed after testing? <yes/no>
+- Current test conclusion: <to be filled>
 
-## 13. 已展示但尚未生成
+## 13. Shown but Not Created
 
-- <无或待填写>
+- <none or to be filled>
 
-## 14. 计划中但尚未展示
+## 14. Planned but Not Yet Shown
 
-- <无或待填写>
+- <none or to be filled>
 
-## 15. 当前问题和待确认事项
+## 15. Current Issues and Pending Confirmations
 
-- <无或待填写>
+- <none or to be filled>
 
-## 16. 下一步准确起点
+## 16. Precise Next Starting Point
 
-- 当前阶段：<待填写>
-- 当前阶段状态：<待填写>
-- 当前步骤：<待填写>
+- Current phase: <to be filled>
+- Current-phase status: <to be filled>
+- Current step: <to be filled>
 
-### 当前阶段剩余内容
+### Remaining Current-Phase Work
 
-1. <按顺序填写>
-2. <按顺序填写>
+1. <in execution order>
+2. <in execution order>
 
-### 当前步骤详情
+### Current-Step Details
 
-- 当前处理内容：<待填写>
-- 当前阻塞：<无或待填写>
-- 准备处理的文件：<待填写>
-- 准备实现的类、函数或配置：<待填写>
-- 内容是否已经展示：<是/否>
-- 用户是否已经授权生成：<是/否>
+- Work being handled: <to be filled>
+- Blocker: <none or to be filled>
+- Files to handle: <to be filled>
+- Classes, functions, or configuration to implement: <to be filled>
+- Has content already been shown? <yes/no>
+- Has the user authorized creation? <yes/no>
 
-### 当前步骤完成后
+### After the Current Step
 
-- 下一项内容：<待填写>
-- 阶段还剩多少项：<待填写>
-- 是否可以进入下一阶段：<是/否>
+- Next item: <to be filled>
+- Number of remaining phase items: <to be filled>
+- May the next phase begin? <yes/no>
 
-### 新对话第一步
+### First Step in a New Conversation
 
-- 必须执行的只读检查：<待填写>
-- 检查通过后应继续的内容：<待填写>
-- 暂时禁止执行：<待填写>
+- Required read-only check: <to be filled>
+- Work to continue after the check: <to be filled>
+- Temporarily forbidden operations: <to be filled>
 
-## 17. 新对话启动指令
+## 17. New-Conversation Startup Instruction
 
-> 请先阅读当前有效指导书和本交接记录，再检查项目实际文件。核对指导书、交接记录和代码是否一致后，先汇报当前状态。不得仅凭记录假设文件已经存在；未经本次单独授权，不得生成或修改文件。请从“下一步准确起点”继续。
+> First read the current authoritative guide and this handoff record, then inspect the actual project files. Check whether the guide, handoff record, and code agree, and report the current state first. Do not assume files exist solely from this record. Do not create or modify files without current, separate authorization. Continue from “Precise Next Starting Point.”
 
-## 18. 新对话附件清单
+## 18. New-Conversation Attachment Checklist
 
-- [ ] 当前有效指导书
+- [ ] Current authoritative guide
 - [ ] `current_handoff.md`
-- [ ] 当前项目文件夹可以访问
-- [ ] 如需追溯，再提供对应日期的每日日志
+- [ ] Current project folder is accessible
+- [ ] Provide the corresponding daily log if historical tracing is needed
